@@ -1,0 +1,14 @@
+body {
+  background: black;
+  color: #00ffcc;
+  font-family: 'Courier New', monospace;
+  text-shadow: 0 0 5px #00ffcc;
+}
+
+#console {
+  background: rgba(0,0,0,0.8);
+  padding: 20px;
+  border: 1px solid #00ffcc;
+  height: 400px;
+  overflow-y: auto;
+}
