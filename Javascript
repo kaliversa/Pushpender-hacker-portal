@@ -1,0 +1,144 @@
+const consoleDiv = document.getElementById('console');
+const input = document.getElementById('input');
+
+function progressBar() {
+  let progress = 0;
+  const interval = setInterval(() => {
+    progress += 10;
+    let bar = "█".repeat(progress/10) + "▒".repeat((100-progress)/10);
+    const line = document.createElement('div');
+    line.textContent = `>>> Hacking in progress... ${bar} ${progress}%`;
+    consoleDiv.appendChild(line);
+    consoleDiv.scrollTop = consoleDiv.scrollHeight;
+    if (progress >= 100) {
+      clearInterval(interval);
+      const done = document.createElement('div');
+      done.textContent = ">>> Hack complete! Access granted.";
+      consoleDiv.appendChild(done);
+    }
+  }, 300);
+}
+
+function randomIP() {
+  return `${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*255)}`;
+}
+function randomLocation() {
+  const locations = ["USA","India","Russia","Germany","Japan","Brazil","UK","China","France","Canada"];
+  return locations[Math.floor(Math.random()*locations.length)];
+}
+
+function bruteForce() {
+  const passwords = ["admin123","qwerty","letmein","123456","password","root@123"];
+  let i=0;
+  const interval=setInterval(()=>{
+    const line=document.createElement('div');
+    line.textContent=`>>> Trying password: ${passwords[i]} ... FAILED`;
+    consoleDiv.appendChild(line);
+    i++;
+    if(i===passwords.length-1){
+      clearInterval(interval);
+      const success=document.createElement('div');
+      success.textContent=`>>> Password cracked: ${passwords[passwords.length-1]}`;
+      consoleDiv.appendChild(success);
+    }
+  },1000);
+}
+
+function dumpDatabase(){
+  const users=[{username:"admin",password:"admin123"},{username:"root",password:"root@123"},{username:"guest",password:"guest123"}];
+  let i=0;
+  const interval=setInterval(()=>{
+    const line=document.createElement('div');
+    line.textContent=`>>> Dumping user data... [username: ${users[i].username}, password: ${users[i].password}]`;
+    consoleDiv.appendChild(line);
+    i++;
+    if(i===users.length){
+      clearInterval(interval);
+      const done=document.createElement('div');
+      done.textContent=">>> Database dump complete!";
+      consoleDiv.appendChild(done);
+    }
+  },1000);
+}
+
+function ddosAttack(){
+  let packets=0;
+  const interval=setInterval(()=>{
+    packets+=1000;
+    const line=document.createElement('div');
+    line.textContent=`>>> Flooding target with packets... ${packets} sent`;
+    consoleDiv.appendChild(line);
+    if(packets>=10000){
+      clearInterval(interval);
+      const done=document.createElement('div');
+      done.textContent=">>> DDoS simulation complete! Target overwhelmed.";
+      consoleDiv.appendChild(done);
+    }
+  },500);
+}
+
+function ransomwareSim(){
+  const files=["system32.dll","users.db","config.sys","photos.zip","project.docx"];
+  let i=0;
+  const interval=setInterval(()=>{
+    const line=document.createElement('div');
+    line.textContent=`>>> Encrypting file: ${files[i]} ... ENCRYPTED`;
+    consoleDiv.appendChild(line);
+    i++;
+    if(i===files.length){
+      clearInterval(interval);
+      const ransom=document.createElement('div');
+      ransom.textContent=">>> All files encrypted! Pay 1 BTC to unlock.";
+      consoleDiv.appendChild(ransom);
+    }
+  },1000);
+}
+
+function firewallBypass(){
+  const steps=[">>> Detecting firewall rules...",">>> Injecting bypass payload...",">>> Establishing covert channel...",">>> Firewall defenses weakening...",">>> Access channel opened!"];
+  let i=0;
+  const interval=setInterval(()=>{
+    const line=document.createElement('div');
+    line.textContent=steps[i];
+    consoleDiv.appendChild(line);
+    i++;
+    if(i===steps.length){clearInterval(interval);}
+  },1200);
+}
+
+function rootAccess(){
+  const steps=[">>> Escalating privileges...",">>> Writing exploit...",">>> Injecting kernel payload...",">>> Root access granted!"];
+  let i=0;
+  const interval=setInterval(()=>{
+    const line=document.createElement('div');
+    line.textContent=steps[i];
+    consoleDiv.appendChild(line);
+    i++;
+    if(i===steps.length){clearInterval(interval);}
+  },1200);
+}
+
+input.addEventListener('keypress',function(e){
+  if(e.key==='Enter'){
+    const command=input.value.trim();
+    input.value="";
+    let output="";
+    switch(command.toLowerCase()){
+      case "help": output="Available commands: help, progress, target, bruteforce, dump, ddos, ransomware, firewall, root, clear"; break;
+      case "progress": progressBar(); return;
+      case "target": output=`>>> Target: ${randomIP()} [${randomLocation()}]`; break;
+      case "bruteforce": bruteForce(); return;
+      case "dump": dumpDatabase(); return;
+      case "ddos": ddosAttack(); return;
+      case "ransomware": ransomwareSim(); return;
+      case "firewall": firewallBypass(); return;
+      case "root": rootAccess(); return;
+      case "clear": consoleDiv.innerHTML=""; return;
+      default: output=">>> Unknown command. Type 'help' for options.";
+    }
+    const line=document.createElement('div');
+    line.textContent="$ "+command+" \n"+output;
+    consoleDiv.appendChild(line);
+    consoleDiv.scrollTop=consoleDiv.scrollHeight;
+  }
+});
